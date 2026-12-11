@@ -4,7 +4,7 @@ A local-first Material 3 teleprompter that displays a movable script window over
 
 ## Build with GitHub Actions
 
-1. Create a **new** repository (do not use the Dealping repository). Extract the ZIP and put the contents at the repository root, including `.github/workflows/android.yml`.
+1. Create a **new** repository. Extract the ZIP and put the contents at the repository root, including `.github/workflows/android.yml`.
 2. Commit to `main`. Open **Actions → Android APK**. If needed, choose **Run workflow**.
 3. After a successful run, open the run and download **PromptFlow-APK** under Artifacts. Extract the artifact and install `app-debug.apk` on your own Android phone. Android may require approval to install from your chosen source. Only install APKs you built and trust.
 
