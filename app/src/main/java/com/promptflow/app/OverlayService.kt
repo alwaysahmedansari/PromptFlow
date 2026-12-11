@@ -70,7 +70,7 @@ class OverlayService : Service() {
   bar.addView(control("×","Close prompt"){stopSelf()})
   panel.addView(bar)
   val text=TextView(this).apply{text=script.body;textSize=s.font;setTextColor(Color.WHITE);typeface=Typeface.create("sans-serif",Typeface.NORMAL);textDirection=View.TEXT_DIRECTION_FIRST_STRONG;gravity=Gravity.START;setLineSpacing(dp(6).toFloat(),1.12f);setPadding(dp(8),dp(4),dp(8),dp(30))}
-  val sv=ScrollView(this).apply{isFillViewport=true;isVerticalScrollBarEnabled=false;addView(text,ScrollView.LayoutParams(-1,-2));setOnTouchListener{_,event->if(event.actionMasked==MotionEvent.ACTION_DOWN)pause();false}}
+  val sv=ScrollView(this).apply{isFillViewport=true;isVerticalScrollBarEnabled=false;addView(text,FrameLayout.LayoutParams(-1,-2));setOnTouchListener{_,event->if(event.actionMasked==MotionEvent.ACTION_DOWN)pause();false}}
   scroll=sv
   val (w,h)=bounds();panel.addView(sv,LinearLayout.LayoutParams(-1,dp(s.height).coerceAtMost((h-dp(125)).coerceAtLeast(dp(60)))))
   val p=WindowManager.LayoutParams((w-dp(20)).coerceAtMost(dp(480)).coerceAtLeast(dp(180)),WindowManager.LayoutParams.WRAP_CONTENT,WindowManager.LayoutParams.TYPE_APPLICATION_OVERLAY,WindowManager.LayoutParams.FLAG_NOT_FOCUSABLE or WindowManager.LayoutParams.FLAG_NOT_TOUCH_MODAL,PixelFormat.TRANSLUCENT).apply{gravity=Gravity.TOP or Gravity.LEFT;x=dp(10);y=dp(45)}
